@@ -1,0 +1,157 @@
+using System;
+
+
+//1
+
+public class ArgumentException:Exception
+{
+    public ArgumentException(string mensagem) : base(mensagem) { }
+}
+
+public class Program
+{
+    static void Main()
+    {
+       try
+        {
+
+        Console.WriteLine("Digite o nome do produto:");
+        string nome = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(nome))
+        {
+            throw new ArgumentException("Não é permitido deixar o campo vázio, insira novamente");
+        }
+
+        Console.WriteLine("Digite o valor do produto:");
+            string valor = Console.ReadLine();
+
+
+        if (!decimal.TryParse(valor, out decimal preco) || preco <= 0)
+            {
+            throw new ArgumentException("Não é permitido valor negativo, insira novamente");
+        }
+
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"Erro: {ex.Message}");
+        }
+
+        catch (FormatException)
+        {
+            Console.WriteLine("Erro: O preço deve ser um número válido.");
+        }
+
+    }
+}
+
+
+// 2-
+class Program
+{
+    static void Main()
+    {
+        float temperatura = LerTemperaturaCelsius();
+        Console.WriteLine($"\nTemperatura válida digitada: {temperatura} °C");
+    }
+
+    static float ConverterParaCelsius(string texto)
+    {
+        if (!float.TryParse(texto, out float resultado))
+        {
+            throw new FormatException("Valor inválido! Digite apenas números.");
+        }
+
+        return resultado;
+    }
+
+
+    static float LerTemperaturaCelsius()
+    {
+        while (true)
+        {
+            Console.Write("Digite uma temperatura em Celsius: ");
+            string entrada = Console.ReadLine();
+
+            try
+            {
+                return ConverterParaCelsius(entrada);
+            }
+            catch (FormatException ex)
+            {
+                Console.WriteLine("Erro: " + ex.Message);
+                Console.WriteLine("Tente novamente.\n");
+            }
+        }
+    }
+}
+
+
+// 3- 
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Digite um número inteiro: ");
+        string entrada = Console.ReadLine();
+
+        try
+        {
+            int numero = int.Parse(entrada); 
+            Console.WriteLine($"Você digitou: {numero}");
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Valor inválido. Por favor, digite um número inteiro.");
+        }
+    }
+}
+
+// 4-
+
+
+public class IdadeInvalidaException : Exception
+{
+    public IdadeInvalidaException(string mensagem) : base(mensagem)
+    {
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        while (true)
+        {
+            Console.Write("Digite a idade: ");
+            string entrada = Console.ReadLine();
+
+            try
+            {
+                int idade = int.Parse(entrada);
+                VerificarIdade(idade);
+                break; // sai do loop se for válido
+            }
+            catch (IdadeInvalidaException ex)
+            {
+                Console.WriteLine("Erro: " + ex.Message);
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Erro: Digite apenas números.");
+            }
+        }
+    }
+
+    static void VerificarIdade(int idade)
+    {
+        if (idade < 18)
+        {
+            throw new IdadeInvalidaException("Idade mínima para acesso é 18 anos.");
+        }
+
+        Console.WriteLine("Acesso permitido.");
+    }
+}
